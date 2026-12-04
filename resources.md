@@ -8,6 +8,10 @@
 
 A very beginner-friendly [cheatsheet](https://manual.cs50.io/) for the most common functions and libraries.
 
+## GTK
+
+ToshioCP's [tutorial](https://toshiocp.github.io/Gtk4-tutorial/).
+
 ## JavaScript
 
 [Eloquent JavaScript](https://eloquentjavascript.net/) - a free online book about JavaScript, by Marijn Haverbeke.
