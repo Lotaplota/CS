@@ -1,17 +1,20 @@
 *.exe
 *.log
 .vscode/
-*TP01/source/*.csv
+/node_modules/
 
 # Intellij IDEA
 .idea/
 out/
 *.iml
 
-/node_modules/
-./3o-semestre/estrutura-de-dados/TP01/source/*.csv
-2o-semestre/algoritmos-e-programacao-estruturada/*.csv
 
 # Analisador Sintático
 /4o-semestre/autocom/aula-12/sintatico-prof/arvore.dot
 *.lst
+
+# Specifics
+./2o-semestre/algoritmos-e-programacao-estruturada/*.csv
+./3o-semestre/estrutura-de-dados/TP01/source/*.csv
+*TP01/source/*.csv
+*study/gtk/*.out
