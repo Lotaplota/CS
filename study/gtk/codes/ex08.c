@@ -1,32 +1,51 @@
 #include <gtk/gtk.h>
 
+static void closer_cb(GtkButton * button, GtkWindow * window) {
+    gtk_window_destroy(window);
+}
+
 static void
 app_activate (GApplication *app) {
-    GtkWidget *win;
-    GtkWidget *tv;
-    GtkTextBuffer *tb;
-    gchar *text;
+    GtkWidget * win;
+    GtkWidget * box;
+    GtkWidget * tv;
+    GtkTextBuffer * tb;
+    gchar * text;
+    GtkWidget * btn;
 
     text =
-        "Once upon a time, there lived an old man known as Taketori-no-Okina. "
-        "His name, meaning \"The Bamboo Cutter,\" reflected his life's work of crafting bamboo baskets.\n"
-        "One day, while deep in the hills, he came across a bamboo stalk that shimmered with a mysterious light. "
-        "\"How strange and wondrous!\" he exclaimed. "
-        "When he carefully cut it open, he found a tiny, beautiful baby girl nestled inside, glowing with a soft radiance. "
-        "Believing she was a gift from the heavens, he brought her home.\n"
-        "Though his wife was astonished by his tale, they were both filled with joy, for they had never been blessed with children of their own.";
-    win = gtk_application_window_new (GTK_APPLICATION (app));
-    gtk_window_set_title (GTK_WINDOW (win), "Taketori");
-    gtk_window_set_default_size (GTK_WINDOW (win), 800, 600);
+        "\'Twas brillig, and the slithy toves"
+        "Did gyre and gimble in the wabe:"
+        "All mimsy were the borogoves,"
+        "And the mome raths outgrabe."
+        "\"Beware the Jabberwock, my son!"
+        "The jaws that bite, the claws that catch!"
+        "Beware the Jubjub bird, and shun"
+        "The frumious Bandersnatch!\""
+        ;
 
-    tv = gtk_text_view_new ();
-    tb = gtk_text_view_get_buffer (GTK_TEXT_VIEW (tv));
-    gtk_text_buffer_set_text (tb, text, -1);
-    gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (tv), GTK_WRAP_WORD_CHAR);
+    win = gtk_application_window_new(GTK_APPLICATION (app));
+    gtk_window_set_title(GTK_WINDOW (win), "Jabberwocky");
+    gtk_window_set_default_size(GTK_WINDOW (win), 800, 600);
 
-    gtk_window_set_child (GTK_WINDOW (win), tv);
+    box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
+    gtk_box_set_homogeneous(GTK_BOX (box), TRUE);
+    gtk_window_set_child(GTK_WINDOW (win), box);
 
-    gtk_window_present (GTK_WINDOW (win));
+    tv = gtk_text_view_new();                             // Creating TextView
+    tb = gtk_text_view_get_buffer (GTK_TEXT_VIEW (tv));   // Creating TextBuffer and assigning it to the TextView
+    gtk_text_buffer_set_text(tb, text, -1);               // Setting the length to -1 apparently lets the string go wild and terminates it to NULL
+    gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW (tv), GTK_WRAP_WORD_CHAR);
+    
+    btn = gtk_button_new_with_label("close");
+    g_signal_connect(btn, "clicked", G_CALLBACK (closer_cb), win);
+
+    gtk_box_append(GTK_BOX(box), tv);
+    gtk_box_append(GTK_BOX(box), btn);
+    
+    gtk_window_set_child(GTK_WINDOW (win), box);
+
+    gtk_window_present(GTK_WINDOW (win));
 }
 
 int
